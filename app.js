@@ -95,8 +95,34 @@ books = (data || [])
 
   render();
 renderBookMovements();
+  renderBookTypes();
 }
+function renderBookTypes() {
+  const list = document.getElementById("turList");
+  if (!list) return;
 
+  const counts = {};
+
+  books.forEach(book => {
+    const type = book.type || "Belirtilmemiş";
+    counts[type] = (counts[type] || 0) + 1;
+  });
+
+  list.innerHTML = "";
+
+  Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .forEach(([type, count]) => {
+      const card = document.createElement("div");
+      card.className = "item";
+      card.textContent = `📚 ${type} — ${count} kitap`;
+      list.appendChild(card);
+    });
+
+  if (!list.children.length) {
+    list.textContent = "Henüz kayıtlı kitap bulunmuyor.";
+  }
+}
 /* =========================
    SUPABASE'DEN ÖĞRENCİLERİ GETİR
    ========================= */
