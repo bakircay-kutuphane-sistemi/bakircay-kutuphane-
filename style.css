@@ -49,3 +49,103 @@
   font-size:14px;
   color:#b54242;
 }
+
+/* YÖNETİM PANELİ - YENİ TASARIM */
+
+#panel > h1 {
+  font-size: 30px;
+  font-weight: 800;
+  color: #111a32;
+  margin: 12px 0 4px;
+  letter-spacing: -0.7px;
+}
+
+#panel .panel-subtitle {
+  font-size: 14px;
+  color: #94a3b8;
+  margin: 0 0 28px;
+}
+
+#panel .cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+#panel .stat-card {
+  background: #ffffff;
+  border: none;
+  border-radius: 25px;
+  padding: 24px 20px;
+  min-height: 175px;
+  box-shadow: 0 12px 35px rgba(25, 45, 85, 0.035);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+#panel .stat-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+  color: white;
+  margin-bottom: 20px;
+}
+
+#panel .stat-books .stat-icon {
+  background: #4664ec;
+}
+
+#panel .stat-students .stat-icon {
+  background: #11a77c;
+}
+
+#panel .stat-loans .stat-icon {
+  background: #f3920b;
+}
+
+#panel .stat-overdue .stat-icon {
+  background: #e73653;
+}
+
+#panel .stat-card strong {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #17223d;
+  margin: 0 0 8px;
+}
+
+#panel .stat-card span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+  color: #94a3b8;
+}
+
+@media (max-width: 760px) {
+  #panel .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  #panel .stat-card {
+    padding: 20px 15px;
+    min-height: 165px;
+  }
+
+  #panel .stat-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 18px;
+  }
+
+  #panel .stat-card strong {
+    font-size: 32px;
+  }
+}
