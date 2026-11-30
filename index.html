@@ -65,31 +65,36 @@
 
     <section id="panel" class="page active">
 
-      <h1>Kütüphane Yönetim Paneli</h1>
+      <h1>Bakırçay Kütüphane</h1>
+<p class="panel-subtitle">Kütüphane Yönetim Paneli</p>
 
       <div class="cards">
 
-        <article>
-          <span>Toplam Kitap</span>
-          <strong id="sKitap">0</strong>
-        </article>
+        <article class="stat-card stat-books">
+  <div class="stat-icon">📖</div>
+  <strong id="sKitap">0</strong>
+  <span>TOPLAM KİTAP</span>
+</article>
 
-        <article>
-          <span>Toplam Öğrenci</span>
-          <strong id="sOgr">0</strong>
-        </article>
+        <article class="stat-card stat-students">
+  <div class="stat-icon">👥</div>
+  <strong id="sOgr">0</strong>
+  <span>TOPLAM ÜYE</span>
+</article>
 
-        <article>
-          <span>Ödünçte</span>
-          <strong id="sOdunc">0</strong>
-        </article>
+        <article class="stat-card stat-loans">
+  <div class="stat-icon">📋</div>
+  <strong id="sOdunc">0</strong>
+  <span>ÖDÜNÇ VERİLEN</span>
+</article>
+      
+        <article class="stat-card stat-overdue">
+  <div class="stat-icon">❗</div>
+  <strong id="sGec">0</strong>
+  <span>GECİKEN KİTAPLAR</span>
+</article>
 
-        <article>
-          <span>Geciken</span>
-          <strong id="sGec">0</strong>
-        </article>
-
-        <article>
+      <article style="display:none">
           <span>Toplam Okuma</span>
           <strong id="sOkuma">0</strong>
         </article>
