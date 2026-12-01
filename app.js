@@ -155,6 +155,53 @@ async function loadStudents() {
 
 const categories = {
 
+  "Gastronomi": {
+  dewey: "641",
+  code: "GA"
+},
+
+  "Muhasebe": { dewey: "657", code: "MU" },
+"Lojistik": { dewey: "658", code: "LO" },
+"Ansiklopedi": { dewey: "030", code: "AN" },
+"Dinî Ansiklopedi": { dewey: "200", code: "DA" },
+"Dinî Kitaplar": { dewey: "200", code: "DK" },
+"Atatürk": { dewey: "956.1", code: "AT" },
+"Kişisel Gelişim": { dewey: "158", code: "KG" },
+
+  "Bilim": { dewey: "500", code: "BI" },
+"Bilim Kurgu": { dewey: "813", code: "BC" },
+"Çocuk Kitapları": { dewey: "800", code: "CK" },
+"Deneme": { dewey: "814", code: "DN" },
+"Dergi": { dewey: "050", code: "DE" },
+"Eğitim": { dewey: "370", code: "EG" },
+"Fantastik": { dewey: "813", code: "FA" },
+"Gençlik": { dewey: "800", code: "GN" },
+"Hikâye": { dewey: "813", code: "HI" },
+"Hobi": { dewey: "790", code: "HB" },
+"Korku": { dewey: "813", code: "KO" },
+"Macera": { dewey: "813", code: "MA" },
+"Mitoloji": { dewey: "290", code: "MI" },
+"Mizah": { dewey: "817", code: "MZ" },
+
+  "Öykü": { dewey: "813", code: "OY" },
+"Polisiye": { dewey: "813", code: "PL" },
+"Psikoloji": { dewey: "150", code: "PS" },
+"Referans": { dewey: "030", code: "RF" },
+"Sanat": { dewey: "700", code: "SA" },
+"Seyahat": { dewey: "910", code: "SY" },
+"Şiir": { dewey: "811", code: "SI" },
+"Sosyoloji": { dewey: "301", code: "SO" },
+"Sözlük": { dewey: "403", code: "SZ" },
+"Spor": { dewey: "796", code: "SP" },
+"Tarih": { dewey: "900", code: "TA" },
+"Tiyatro": { dewey: "812", code: "TI" },
+"Yabancı Dil": { dewey: "400", code: "YD" },
+"Yemek": { dewey: "641", code: "YE" },
+"Felsefe": { dewey: "100", code: "FE" },
+"Biyografi": { dewey: "920", code: "BY" },
+"Coğrafya": { dewey: "910", code: "CO" },
+"Matematik": { dewey: "510", code: "MT" },
+  
   "Genel Eserler": {
     dewey: "000",
     code: "GE"
