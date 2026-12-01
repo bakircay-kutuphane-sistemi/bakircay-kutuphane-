@@ -228,7 +228,49 @@ const categories = {
   }
 
 };
-
+const extraBookTypes = [
+  "Ansiklopedi",
+  "Dinî Ansiklopedi",
+  "Dinî Kitaplar",
+  "Atatürk",
+  "Gastronomi",
+  "Muhasebe",
+  "Lojistik",
+  "Kişisel Gelişim",
+  "Bilim",
+  "Bilim Kurgu",
+  "Çocuk Kitapları",
+  "Deneme",
+  "Dergi",
+  "Eğitim",
+  "Fantastik",
+  "Gençlik",
+  "Hikâye",
+  "Hobi",
+  "Korku",
+  "Macera",
+  "Mitoloji",
+  "Mizah",
+  "Öykü",
+  "Polisiye",
+  "Psikoloji",
+  "Referans",
+  "Sanat",
+  "Seyahat",
+  "Şiir",
+  "Sosyoloji",
+  "Sözlük",
+  "Spor",
+  "Tarih",
+  "Teknoloji",
+  "Tiyatro",
+  "Yabancı Dil",
+  "Yemek",
+  "Felsefe",
+  "Biyografi",
+  "Coğrafya",
+  "Matematik"
+];
 
 /* =========================================================
    KAYDET
@@ -309,7 +351,14 @@ function prepareBookForm() {
 
     typeSelect.appendChild(option);
   });
+extraBookTypes.forEach(type => {
+  if (categories[type]) return;
 
+  const option = document.createElement("option");
+  option.value = type;
+  option.textContent = type;
+  typeSelect.appendChild(option);
+});
   /* Manuel tür */
 
   const manual = document.createElement("option");
@@ -386,12 +435,12 @@ function handleTypeChange() {
 
   /* NORMAL TÜR */
 
-  const data = categories[type];
+  const data = categories[type] || { dewey: "" };
 
   if (dewey) {
 
     dewey.value = data.dewey;
-    dewey.readOnly = true;
+    dewey.readOnly = Boolean(categories[type]);
   }
 
 
@@ -491,7 +540,7 @@ function createBookCode(type, subtype, manualType) {
 
     } else {
 
-      prefix = data?.code || "KT";
+      prefix = data?.code || normalizeCode(type).substring(0, 2) || "KT";
     }
   }
 
@@ -538,8 +587,9 @@ function updateCodePreview() {
   } else {
 
     prefix =
-      categories[type]?.code ||
-      "KT";
+  categories[type]?.code ||
+  normalizeCode(type).substring(0, 2) ||
+  "KT";
   }
 
   preview.value =
