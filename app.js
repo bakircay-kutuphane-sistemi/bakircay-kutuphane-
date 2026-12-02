@@ -666,7 +666,7 @@ async function saveBook(event) {
   let type = $("bType")?.value || "";
   let subtype = $("bSubType")?.value || "";
   let manualType = $("bManualType")?.value.trim() || "";
-  let dewey = $("bDewey")?.value.trim() || "";
+  let dewey = categories[type]?.dewey || $("bDewey")?.value.trim() || "";
 
 
   if (!type) {
