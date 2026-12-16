@@ -152,9 +152,10 @@ card.onclick = () => {
   option.textContent = type;
   typeFilter.appendChild(option);
 }
-  typeFilter.value = type;
-  typeFilter.dispatchEvent(new Event("change"));
   render();
+
+typeFilter.value = type;
+render();
 
   window.scrollTo(0, 0);
 };
