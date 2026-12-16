@@ -959,10 +959,31 @@ async function editBook(id) {
   setValue("editBookId", book.id);
   setValue("editBookName", book.kitap_adi || book.name);
   setValue("editBookAuthor", book.yazar || book.author);
+  const editTypeSelect = document.getElementById("editBookType");
+
+if (editTypeSelect) {
+  const allTypes = [...new Set([
+    ...Object.keys(categories),
+    ...extraBookTypes,
+    book.tur || book.type
+  ].filter(Boolean))];
+
+  editTypeSelect.innerHTML = '<option value="">Ana Tür Seç</option>';
+
+  allTypes.forEach(type => {
+    const option = document.createElement("option");
+    option.value = type;
+    option.textContent = type;
+    editTypeSelect.appendChild(option);
+  });
+}
   setValue("editBookType", book.tur || book.type);
   toggleEditSubType();
   setValue("editBookSubType", book.alt_tur || book.subtype);
-  setValue("editBookDewey", book.dewey);
+  setValue(
+  "editBookDewey",
+  book.dewey || categories[book.tur || book.type]?.dewey || ""
+);
   setValue("editBookQr", book.qr_no || book.qr);
   setValue("editBookCab", book.dolap || book.cab);
   setValue("editBookShelf", book.raf || book.shelf);
@@ -981,6 +1002,12 @@ function toggleEditSubType() {
   const label = document.getElementById("editBookSubTypeLabel");
 
   if (!type || !subtype) return;
+
+  const deweyInput = document.getElementById("editBookDewey");
+
+if (deweyInput) {
+  deweyInput.value = categories[type.value]?.dewey || "";
+}
 
   if (type.value === "Roman") {
     subtype.style.display = "block";
