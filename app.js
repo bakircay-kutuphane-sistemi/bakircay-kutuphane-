@@ -148,6 +148,7 @@ card.onclick = () => {
   bookPage.classList.add("active");
   typeFilter.value = type;
   typeFilter.dispatchEvent(new Event("change"));
+  render();
 
   window.scrollTo(0, 0);
 };
@@ -1180,7 +1181,14 @@ function render() {
 
   $("bookList").innerHTML =
 
-    books.map(book => {
+    books
+  .filter(book => {
+    const selectedType =
+      document.getElementById("bookTypeFilter")?.value || "";
+
+    return !selectedType || book.type === selectedType;
+  })
+  .map(book => {
 
       const subtypeText =
         book.subtype
