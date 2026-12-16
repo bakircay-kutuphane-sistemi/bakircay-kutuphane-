@@ -146,6 +146,12 @@ card.onclick = () => {
   });
 
   bookPage.classList.add("active");
+  if (![...typeFilter.options].some(option => option.value === type)) {
+  const option = document.createElement("option");
+  option.value = type;
+  option.textContent = type;
+  typeFilter.appendChild(option);
+}
   typeFilter.value = type;
   typeFilter.dispatchEvent(new Event("change"));
   render();
