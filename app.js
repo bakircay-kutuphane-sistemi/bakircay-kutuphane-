@@ -137,7 +137,7 @@ function renderBookTypes() {
 
 card.onclick = () => {
   const bookPage = document.getElementById("kitaplar");
-  const typeFilter = document.getElementById("typeFilter");
+  const typeFilter = document.getElementById("bookTypeFilter");
 
   if (!bookPage || !typeFilter) return;
 
