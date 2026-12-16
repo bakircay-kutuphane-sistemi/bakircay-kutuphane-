@@ -97,9 +97,14 @@ books = (data || [])
 renderBookMovements();
   renderBookTypes();
 }
+
 function renderBookTypes() {
   const list = document.getElementById("turList");
   if (!list) return;
+
+  const search = (
+    document.getElementById("turSearch")?.value || ""
+  ).toLocaleLowerCase("tr-TR").trim();
 
   const counts = {};
 
@@ -108,21 +113,34 @@ function renderBookTypes() {
     counts[type] = (counts[type] || 0) + 1;
   });
 
+  const allTypes = [...new Set([
+    ...Object.keys(categories),
+    ...extraBookTypes,
+    ...Object.keys(counts)
+  ])];
+
   list.innerHTML = "";
 
-  Object.entries(counts)
-    .sort((a, b) => b[1] - a[1])
-    .forEach(([type, count]) => {
+  allTypes
+    .filter(type =>
+      type.toLocaleLowerCase("tr-TR").includes(search)
+    )
+    .sort((a, b) => a.localeCompare(b, "tr-TR"))
+    .forEach(type => {
+      const count = counts[type] || 0;
+
       const card = document.createElement("div");
       card.className = "item";
       card.textContent = `📚 ${type} — ${count} kitap`;
+
       list.appendChild(card);
     });
 
   if (!list.children.length) {
-    list.textContent = "Henüz kayıtlı kitap bulunmuyor.";
+    list.textContent = "Aradığınız tür bulunamadı.";
   }
 }
+
 /* =========================
    SUPABASE'DEN ÖĞRENCİLERİ GETİR
    ========================= */
