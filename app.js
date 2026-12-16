@@ -133,6 +133,25 @@ function renderBookTypes() {
       card.className = "item";
       card.textContent = `📚 ${type} — ${count} kitap`;
 
+      card.style.cursor = "pointer";
+
+card.onclick = () => {
+  const bookPage = document.getElementById("kitaplar");
+  const typeFilter = document.getElementById("typeFilter");
+
+  if (!bookPage || !typeFilter) return;
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  bookPage.classList.add("active");
+  typeFilter.value = type;
+  typeFilter.dispatchEvent(new Event("change"));
+
+  window.scrollTo(0, 0);
+};
+      
       list.appendChild(card);
     });
 
