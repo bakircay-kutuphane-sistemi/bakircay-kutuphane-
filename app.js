@@ -1584,19 +1584,28 @@ function renderAnalysis() {
     }
   });
 
-  chart.innerHTML = counts.map((count, index) => `
-    <div style="margin:12px 0">
-      <div>${index + 1}. Hafta — ${count} kitap</div>
-      <div style="background:#e5e7eb;border-radius:8px">
-        <div style="
-          width:${count ? Math.max(4, count / Math.max(...counts) * 100) : 0}%;
-          height:20px;
-          background:#41865c;
-          border-radius:8px">
+  
+  const maxBooks = Math.max(1, ...counts);
+
+  chart.innerHTML = `
+    <div style="display:flex;align-items:flex-end;gap:10px;height:200px;padding-top:15px">
+      ${counts.map((count, index) => `
+        <div style="flex:1;min-width:0;text-align:center">
+          <div style="font-size:14px;font-weight:bold">${count}</div>
+          <div style="height:140px;display:flex;align-items:flex-end;justify-content:center">
+            <div style="
+              width:70%;
+              height:${count / maxBooks * 100}%;
+              background:#41865c;
+              border-radius:6px 6px 0 0">
+            </div>
+          </div>
+          <div style="font-size:12px;margin-top:8px">${index + 1}. Hafta</div>
         </div>
-      </div>
+      `).join("")}
     </div>
-  `).join("");
+  `;
+
   
   // HAFTALIK AKTİF OKUYUCU SAYISI
   const readersChart = document.getElementById("weeklyReadersChart");
