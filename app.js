@@ -1629,19 +1629,26 @@ function renderAnalysis() {
     const readerCounts = weeklyReaders.map(set => set.size);
     const maxReaders = Math.max(1, ...readerCounts);
 
-    readersChart.innerHTML = readerCounts.map((count, index) => `
-      <div style="margin:12px 0">
-        <div>${index + 1}. Hafta — ${count} öğrenci</div>
-        <div style="background:#e5e7eb;border-radius:8px">
-          <div style="
-            width:${count ? count / maxReaders * 100 : 0}%;
-            height:20px;
-            background:#7886c7;
-            border-radius:8px">
+ 
+  readersChart.innerHTML = `
+    <div style="display:flex;align-items:flex-end;gap:10px;height:200px;padding-top:15px">
+      ${readerCounts.map((count, index) => `
+        <div style="flex:1;min-width:0;text-align:center">
+          <div style="font-size:14px;font-weight:bold">${count}</div>
+          <div style="height:140px;display:flex;align-items:flex-end;justify-content:center">
+            <div style="
+              width:70%;
+              height:${count / maxReaders * 100}%;
+              background:#7886c7;
+              border-radius:6px 6px 0 0">
+            </div>
           </div>
+          <div style="font-size:12px;margin-top:8px">${index + 1}. Hafta</div>
         </div>
-      </div>
-    `).join("");
+      `).join("")}
+    </div>
+  `;
+
   }
  
   // HAFTALIK OKUNAN KİTAP TÜRLERİ
