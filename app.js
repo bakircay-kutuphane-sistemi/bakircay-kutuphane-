@@ -1634,6 +1634,47 @@ function renderAnalysis() {
       </div>
     `).join("");
   }
+ 
+  // HAFTALIK OKUNAN KİTAP TÜRLERİ
+  const typesChart = document.getElementById("weeklyTypesChart");
+  const weeklyTypes = Array.from({ length: 5 }, () => ({}));
+
+  loans.forEach(loan => {
+    if (!loan.returned) return;
+
+    const [y, m, d] = loan.returned
+      .slice(0, 10)
+      .split("-")
+      .map(Number);
+
+    if (y !== year || m !== month + 1) return;
+
+    const week = Math.floor((d - 1) / 7);
+    const book = books.find(b => String(b.id) === String(loan.book));
+    const type = book?.type || "Bilinmeyen Tür";
+
+    weeklyTypes[week][type] = (weeklyTypes[week][type] || 0) + 1;
+  });
+
+  if (typesChart) {
+    typesChart.innerHTML = weeklyTypes.map((types, index) => {
+      const entries = Object.entries(types)
+        .sort((a, b) => b[1] - a[1]);
+
+      return `
+        <div style="margin:16px 0">
+          <strong>${index + 1}. Hafta</strong>
+          ${entries.length
+            ? entries.map(([type, count]) =>
+                `<div style="padding:6px 0">📚 ${type}: ${count} kitap</div>`
+              ).join("")
+            : '<div style="color:#888">Okunan kitap yok</div>'
+          }
+        </div>
+      `;
+    }).join("");
+  }
+ 
 
 }
 
