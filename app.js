@@ -1723,6 +1723,52 @@ function renderAnalysis() {
     `;
   }
 
+  // AYLARA GÖRE AKTİF OKUYUCU SAYISI
+  const monthlyReadersChart =
+    document.getElementById("monthlyReadersChart");
+
+  const monthlyReaders = Array.from(
+    { length: 12 },
+    () => new Set()
+  );
+
+  loans.forEach(loan => {
+    if (!loan.returned || loan.student == null) return;
+
+    const [y, m] = loan.returned
+      .slice(0, 10)
+      .split("-")
+      .map(Number);
+
+    if (y === year && m >= 1 && m <= 12) {
+      monthlyReaders[m - 1].add(String(loan.student));
+    }
+  });
+
+  if (monthlyReadersChart) {
+    const readerCounts = monthlyReaders.map(set => set.size);
+    const maxReaders = Math.max(1, ...readerCounts);
+
+    monthlyReadersChart.innerHTML = `
+      <div style="display:flex;align-items:flex-end;gap:6px;height:190px;overflow-x:auto;padding-top:20px">
+        ${readerCounts.map((count, index) => `
+          <div style="flex:1;min-width:35px;text-align:center">
+            <div style="font-size:12px">${count}</div>
+            <div style="height:140px;display:flex;align-items:flex-end;justify-content:center">
+              <div style="
+                width:75%;
+                height:${count / maxReaders * 100}%;
+                background:#7886c7;
+                border-radius:5px 5px 0 0">
+              </div>
+            </div>
+            <div style="font-size:11px;margin-top:6px">${monthNames[index]}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
 }
 
 async function loadLoans() {
