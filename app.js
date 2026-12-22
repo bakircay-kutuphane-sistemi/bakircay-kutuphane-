@@ -1539,6 +1539,66 @@ $("studentSearch").oninput = event => {
    BAŞLAT
    ========================================================= */
 
+function renderAnalysis() {
+  const yearSelect = document.getElementById("analysisYear");
+  const monthSelect = document.getElementById("analysisMonth");
+  const chart = document.getElementById("weeklyBooksChart");
+
+  if (!yearSelect || !monthSelect || !chart) return;
+
+  if (!yearSelect.options.length) {
+    const currentYear = new Date().getFullYear();
+    const years = new Set([currentYear]);
+
+    loans.forEach(loan => {
+      if (loan.returned) {
+        years.add(Number(loan.returned.slice(0, 4)));
+      }
+    });
+
+    [...years].sort((a, b) => b - a).forEach(year => {
+      yearSelect.add(new Option(year, year));
+    });
+
+    monthSelect.value = String(new Date().getMonth());
+    yearSelect.onchange = renderAnalysis;
+    monthSelect.onchange = renderAnalysis;
+  }
+
+  const year = Number(yearSelect.value);
+  const month = Number(monthSelect.value);
+
+  const counts = [0, 0, 0, 0, 0];
+
+  loans.forEach(loan => {
+    if (!loan.returned) return;
+
+    const [y, m, d] = loan.returned
+      .slice(0, 10)
+      .split("-")
+      .map(Number);
+
+    if (y === year && m === month + 1) {
+      const week = Math.floor((d - 1) / 7);
+      counts[week]++;
+    }
+  });
+
+  chart.innerHTML = counts.map((count, index) => `
+    <div style="margin:12px 0">
+      <div>${index + 1}. Hafta — ${count} kitap</div>
+      <div style="background:#e5e7eb;border-radius:8px">
+        <div style="
+          width:${count ? Math.max(4, count / Math.max(...counts) * 100) : 0}%;
+          height:20px;
+          background:#41865c;
+          border-radius:8px">
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
 async function loadLoans() {
 
   const { data, error } = await db
@@ -1562,6 +1622,7 @@ async function loadLoans() {
   }));
   
   render();
+  renderAnalysis();
   renderBookMovements();
 }
 async function renderBookMovements() {
