@@ -1676,6 +1676,53 @@ function renderAnalysis() {
   }
  
 
+  // AYLARA GÖRE OKUNAN KİTAP SAYISI
+  const monthlyChart = document.getElementById("monthlyBooksChart");
+
+  const monthNames = [
+    "Oca", "Şub", "Mar", "Nis",
+    "May", "Haz", "Tem", "Ağu",
+    "Eyl", "Eki", "Kas", "Ara"
+  ];
+
+  const monthlyCounts = Array(12).fill(0);
+
+  loans.forEach(loan => {
+    if (!loan.returned) return;
+
+    const [y, m] = loan.returned
+      .slice(0, 10)
+      .split("-")
+      .map(Number);
+
+    if (y === year && m >= 1 && m <= 12) {
+      monthlyCounts[m - 1]++;
+    }
+  });
+
+  if (monthlyChart) {
+    const maxCount = Math.max(1, ...monthlyCounts);
+
+    monthlyChart.innerHTML = `
+      <div style="display:flex;align-items:flex-end;gap:6px;height:190px;overflow-x:auto;padding-top:20px">
+        ${monthlyCounts.map((count, index) => `
+          <div style="flex:1;min-width:35px;text-align:center">
+            <div style="font-size:12px">${count}</div>
+            <div style="height:140px;display:flex;align-items:flex-end;justify-content:center">
+              <div style="
+                width:75%;
+                height:${count / maxCount * 100}%;
+                background:#41865c;
+                border-radius:5px 5px 0 0">
+              </div>
+            </div>
+            <div style="font-size:11px;margin-top:6px">${monthNames[index]}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
 }
 
 async function loadLoans() {
