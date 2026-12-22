@@ -1597,6 +1597,44 @@ function renderAnalysis() {
       </div>
     </div>
   `).join("");
+  
+  // HAFTALIK AKTİF OKUYUCU SAYISI
+  const readersChart = document.getElementById("weeklyReadersChart");
+  const weeklyReaders = Array.from({ length: 5 }, () => new Set());
+
+  loans.forEach(loan => {
+    if (!loan.returned || loan.student == null) return;
+
+    const [y, m, d] = loan.returned
+      .slice(0, 10)
+      .split("-")
+      .map(Number);
+
+    if (y === year && m === month + 1) {
+      const week = Math.floor((d - 1) / 7);
+      weeklyReaders[week].add(String(loan.student));
+    }
+  });
+
+  if (readersChart) {
+    const readerCounts = weeklyReaders.map(set => set.size);
+    const maxReaders = Math.max(1, ...readerCounts);
+
+    readersChart.innerHTML = readerCounts.map((count, index) => `
+      <div style="margin:12px 0">
+        <div>${index + 1}. Hafta — ${count} öğrenci</div>
+        <div style="background:#e5e7eb;border-radius:8px">
+          <div style="
+            width:${count ? count / maxReaders * 100 : 0}%;
+            height:20px;
+            background:#7886c7;
+            border-radius:8px">
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+
 }
 
 async function loadLoans() {
