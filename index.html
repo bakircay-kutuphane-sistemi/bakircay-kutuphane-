@@ -57,6 +57,8 @@
 <button type="button" data-page="hareketler">📋 Kitap Hareketleri</button>
     <button type="button" data-page="turler">📚 Kitap Türleri</button>
   
+<button type="button" data-page="analiz">📊 Analiz</button>
+
   </aside>
 
 
@@ -313,6 +315,63 @@
   </div>
 </section>
 
+  
+<!-- KÜTÜPHANE ANALİZLERİ -->
+<section id="analiz" class="page">
+  <h1>📊 Kütüphane Analizleri</h1>
+  <p>İade edilmiş kitaplara göre okuma istatistikleri</p>
+
+  <div class="box">
+    <label>Rapor yılı</label>
+    <select id="analysisYear"></select>
+
+    <label>Rapor ayı</label>
+    <select id="analysisMonth">
+      <option value="0">Ocak</option>
+      <option value="1">Şubat</option>
+      <option value="2">Mart</option>
+      <option value="3">Nisan</option>
+      <option value="4">Mayıs</option>
+      <option value="5">Haziran</option>
+      <option value="6">Temmuz</option>
+      <option value="7">Ağustos</option>
+      <option value="8">Eylül</option>
+      <option value="9">Ekim</option>
+      <option value="10">Kasım</option>
+      <option value="11">Aralık</option>
+    </select>
+  </div>
+
+  <div class="box">
+    <h2>Haftalık Okunan Kitap Sayısı</h2>
+    <div id="weeklyBooksChart"></div>
+  </div>
+
+  <div class="box">
+    <h2>Haftalık Aktif Okuyucu Sayısı</h2>
+    <div id="weeklyReadersChart"></div>
+  </div>
+
+  <div class="box">
+    <h2>Haftalık Okunan Kitap Türleri</h2>
+    <div id="weeklyTypesChart"></div>
+  </div>
+
+  <div class="box">
+    <h2>Aylara Göre Okunan Kitap Sayısı</h2>
+    <div id="monthlyBooksChart"></div>
+  </div>
+
+  <div class="box">
+    <h2>Aylara Göre Aktif Okuyucu Sayısı</h2>
+    <div id="monthlyReadersChart"></div>
+  </div>
+
+  <button type="button" onclick="downloadAnalysisPDF()">
+    📄 PDF Raporunu İndir
+  </button>
+</section>
+  
   </main>
 
 
