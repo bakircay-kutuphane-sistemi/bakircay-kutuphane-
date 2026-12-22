@@ -1911,3 +1911,66 @@ function showBookQR(code) {
   `);
   popup.document.close();
 }
+
+
+function downloadAnalysisPDF() {
+  const year = document.getElementById("analysisYear")?.value;
+  const monthSelect = document.getElementById("analysisMonth");
+  const month = monthSelect?.selectedOptions[0]?.textContent || "";
+
+  const sections = [
+    ["Haftalık Okunan Kitap Sayısı", "weeklyBooksChart"],
+    ["Haftalık Aktif Okuyucu Sayısı", "weeklyReadersChart"],
+    ["Haftalık Okunan Kitap Türleri", "weeklyTypesChart"],
+    ["Aylara Göre Okunan Kitap Sayısı", "monthlyBooksChart"],
+    ["Aylara Göre Aktif Okuyucu Sayısı", "monthlyReadersChart"]
+  ];
+
+  const report = sections.map(([title, id]) => {
+    const content = document.getElementById(id)?.innerHTML || "";
+    return `<section class="report-section">
+      <h2>${title}</h2>
+      ${content || "<p>Veri bulunmuyor.</p>"}
+    </section>`;
+  }).join("");
+
+  const printWindow = window.open("", "_blank");
+
+  if (!printWindow) {
+    alert("PDF penceresi açılamadı. Açılır pencerelere izin verin.");
+    return;
+  }
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html lang="tr">
+    <head>
+      <meta charset="UTF-8">
+      <title>Kütüphane Analiz Raporu - ${year}</title>
+      <style>
+        @page { size: A4; margin: 15mm; }
+        body { font-family: Arial, sans-serif; color: #24352d; }
+        h1 { font-size: 23px; }
+        h2 { font-size: 17px; margin-top: 24px; }
+        .report-section {
+          padding: 15px;
+          margin-bottom: 15px;
+          border: 1px solid #ddd;
+          border-radius: 10px;
+          break-inside: avoid;
+        }
+        * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      </style>
+    </head>
+    <body>
+      <h1>📚 Bakırçay Kütüphane Analiz Raporu</h1>
+      <p><strong>Yıl:</strong> ${year} &nbsp; <strong>Ay:</strong> ${month}</p>
+      ${report}
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
+  printWindow.focus();
+  printWindow.print();
+}
